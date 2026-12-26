@@ -19,7 +19,7 @@ export function whereText() {
   if (state === 'busy') return '계정과 맞추는 중이에요.';
   return '모두 계정에 저장돼 있어요. 다른 기기에서도 같은 계정으로 로그인하면 보여요.' + (big.length ? ` ${num(big.length)}권은 너무 크거나 본문이 없어서 이 기기에만 있어요.` : '');
 }
-export function drawAccount() { $('acBtn').textContent = acct.uid ? '내 계정' : '로그인'; $('where').textContent = whereText(); $('safari').hidden = !!acct.uid || !SAFARI; }
+export function drawAccount() { const out = !acct.uid || acct.state === 'out'; $('acBtn').textContent = out ? '로그인' : '내 계정'; $('acBtn').classList.toggle('in', out); $('login2').hidden = !out || !S.logs.length; document.documentElement.toggleAttribute('data-out', out); $('where').textContent = whereText(); $('safari').hidden = !!acct.uid || !SAFARI; }
 const SAFARI = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
 
 const add = '<button class="add" data-add>로그 넣기</button>';
@@ -38,7 +38,7 @@ export function drawLibrary() {
   $('chips').innerHTML = ['', ...tags].map(t => `<button data-tag="${esc(t)}" aria-pressed="${t === S.tag}">${esc(t || '전체')}</button>`).join('');
   $('shelves').className = 'sh ' + d;
   $('shelves').innerHTML = !all.length
-    ? DESIGNS[d].shelf([sample], []) + `<div class="empty"><p>코코포리아나 Roll20에서 받은 로그 HTML을 넣으면 여기에 모여요. 이 창에 끌어다 놓아도 돼요.</p>${add}</div>`
+    ? DESIGNS[d].shelf([sample], []) + `<div class="empty"><p>코코포리아나 Roll20에서 받은 로그 HTML을 넣으면 여기에 모여요. 이 창에 끌어다 놓아도 돼요.</p>${add}<p class="was">다른 기기에서 쓰던 책장이 있다면 로그인해서 불러오세요.</p><button class="btn" data-account>로그인</button></div>`
     : list.length ? DESIGNS[d].shelf(list, all) : '<div class="empty"><p>찾는 책이 없어요. 본문에 있는 말이라면 ‘본문에서 찾기’를 눌러 보세요.</p></div>';
 }
 

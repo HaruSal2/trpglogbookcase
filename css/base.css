@@ -16,7 +16,7 @@ input[type=range]{width:100%;min-height:40px;accent-color:var(--acc)}input[type=
 /* 책장 틀 */
 #lib{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 #lib header{display:flex;align-items:center;gap:14px}#lib header nav{margin-left:auto;display:flex;align-items:center;gap:4px}
-#lib header nav button{min-height:44px;padding:0 12px;font-weight:600}#lib header .p{padding:0 18px;margin-left:8px}
+#lib header nav button{white-space:nowrap;min-height:44px;padding:0 12px;font-weight:600}#lib header .p{padding:0 18px;margin-left:8px}#lib header .in{padding:0 16px;margin-left:8px;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--acc);color:var(--acc)}:root:not([data-out]) .empty :is(.was,[data-account]){display:none}.empty .was{margin-top:26px}
 #count{font-size:14px;color:var(--dim)}
 #sbox{display:flex;gap:10px;margin-top:16px}#deep{flex:none}
 #chips{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:12px;font-size:15px}#chips button{min-height:40px;color:var(--dim)}#chips [aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px var(--acc)}
@@ -84,10 +84,11 @@ dialog .dz{grid-template-columns:repeat(3,1fr)}.two2{display:grid;grid-template-
 #toast{position:fixed;z-index:50;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:13px 20px;background:var(--ink);color:var(--bg);font-weight:600;border-radius:max(var(--r),4px)}
 @media(max-width:620px){
   #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}#chips button{flex:none}
-  #lib header{flex-wrap:wrap;gap:4px 10px}#lib header nav button{padding:0 9px}#lib header .p{padding:0 15px;margin-left:4px}#count{display:none}
+  #lib header{flex-wrap:wrap;gap:4px 10px}#lib header nav button{padding:0 9px}#lib header .p{padding:0 15px;margin-left:4px}#lib header .in{padding:0 13px;margin-left:4px}#count{display:none}
   #lib header nav{width:calc(100% + 9px);margin-left:-9px}#acBtn{margin-right:auto}
   #bar{padding:0 6px}#bar button{padding:0 7px;font-size:15px}#bt{visibility:hidden;padding:0}
   #pn{top:auto;left:0;width:auto;max-height:72dvh;border:0;box-shadow:0 -10px 40px #0005;border-radius:max(var(--r),4px) max(var(--r),4px) 0 0}
   dialog form{padding:20px}dialog .dz{gap:12px 8px}.ed{grid-template-columns:120px 1fr;gap:16px}#sbox{flex-wrap:wrap}
 }
+@media(max-width:359px){#lib header nav{gap:0}#lib header nav button{padding:0 7px;font-size:15px}#lib header .in{padding:0 10px}#lib header .p{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
