@@ -1,6 +1,6 @@
-/* C 극장: 불 꺼진 상영관과 제목 화면. 색은 책마다 고른 잉크에서만 온다. '낮'을 고르면 밝아진다 */
+/* C 극장: 불 꺼진 상영관과 제목 화면. 화면 색은 책마다 고른 잉크를 따른다. '낮'을 고르면 밝아진다 */
 [data-d=c]:not([data-g=day]){color-scheme:dark}
-[data-d=c]{--bg:light-dark(#fff,#18181b);--ink:light-dark(#18181b,#ededf0);--dim:light-dark(#5e5e66,#a9a9b2);--line:light-dark(#dcdce0,#3a3a41);--soft:light-dark(#f2f2f4,#242429);--acc:light-dark(#18181b,#ededf0);--on:light-dark(#fff,#18181b);--bd:'Noto Serif KR',var(--mj)}
+[data-d=c]{--bg:light-dark(#fff,#17151c);--ink:light-dark(#1b1823,#eeecf2);--dim:light-dark(#5f5a6b,#aca7b8);--line:light-dark(#dfdbe8,#3b3746);--soft:light-dark(#f5f2fa,#25222d);--bd:'Noto Serif KR',var(--mj)}
 [data-d=c][data-v=lib] #lib{padding:20px max(20px,(100vw - 1240px)/2) 28px}
 [data-d=c] #lib h1{font:700 23px/1.4 var(--bd);letter-spacing:-.03em}
 

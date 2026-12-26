@@ -108,6 +108,8 @@ def main():
             v.context.close()
 
         v = visit(extra="localStorage['shelf:pref2'] ??= '{\"lib\":\"d\",\"read\":\"d\"}';"); v.goto(url); v.wait_for_selector('.empty'); ok('없어진 디자인은 회지로', v.get_attribute('html', 'data-d') == 'a'); v.context.close()
+        v = visit(); v.goto(url); v.set_input_files('#file', [f('n.html', cc([('main', '윤재하', f'{i}번째 줄', A) for i in range(9)]))]); v.click('#igo'); v.wait_for_selector('#read:not([hidden])'); v.click('#back'); v.evaluate("Object.keys(localStorage).filter(k => k.includes('pos:')).forEach(k => localStorage.removeItem(k)); import('/trpglogbookcase/js/data/state.js').then(s => s.setPref('lib', 'b'))"); v.reload(); v.wait_for_timeout(500)
+        ok('읽던 자리 기록이 없어도 메신저 책장이 열림', v.locator('#shelves [data-open]').count() > 0); v.context.close()
 
         print('쪽 넘기기'); g.click('#shelves [aria-label="유리 온실 읽기"]'); g.wait_for_function("!document.getElementById('pgr')?.disabled")
         miss = S(g, "P.gotoPage(1);const seen=new Set(),B=()=>document.querySelector('.book:not(.meas)');for(let n=0;n<200;n++){B().querySelector('.flow').style.transition='none';B().offsetWidth;const v=B().querySelector('.view').getBoundingClientRect();B().querySelectorAll('.flow .m').forEach(e=>{for(const r of e.getClientRects())if(r.left>=v.left-2&&r.left<v.right-2)seen.add(+e.dataset.i)});if(B().querySelector('.nxt').disabled)break;P.turn(1)}return S.cur.b.msgs.map((m,i)=>i).filter(i=>L.visible(S.cur.b.msgs[i])&&!seen.has(i))"); ok('빠지는 줄 없음', miss == [], miss)

@@ -1,12 +1,12 @@
 /* A 회지: 흰 종이에 본명조. 리플레이 책처럼 이름을 줄 앞에 세운다 */
-[data-d=a]{--bg:light-dark(#fff,#1a1d28);--ink:light-dark(#171b30,#e8eaf1);--dim:light-dark(#535b7c,#aab1c9);--line:light-dark(#d9deeb,#363b4e);--soft:light-dark(#f1f4fb,#252938);--acc:light-dark(#2440b8,#a9bcff);--on:light-dark(#fff,#1a1d28);--desk:light-dark(#dde5f4,#10121a);--bd:'Noto Serif KR',var(--mj)}
+[data-d=a]{--bg:light-dark(#fff,#1c1926);--ink:light-dark(#201a35,#ebe8f3);--dim:light-dark(#5b5476,#b3acc8);--line:light-dark(#dfd8ef,#3e3852);--soft:light-dark(#f6f2fe,#292538);--desk:light-dark(#e6dcfb,#121018);--bd:'Noto Serif KR',var(--mj)}
 [data-d=a] h1,[data-d=a] h2{font-family:var(--mj)}
 [data-d=a][data-v=lib] #lib{padding:clamp(20px,3.4vw,46px) max(20px,(100vw - 1160px)/2) 32px}
 [data-d=a] #lib h1{font-size:clamp(27px,3vw,36px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .sh.a section{margin-top:clamp(26px,3.6vw,46px)}.sh.a h2{font-size:21px;font-weight:700;margin-bottom:18px}
 .sh.a .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:38px clamp(20px,3.4vw,46px)}
 .sh.a .open{display:block;width:100%;position:relative}.sh.a .bk{transition:translate .2s}.sh.a .open:hover .bk{translate:0 -5px}
-.rib{position:absolute;right:13%;top:-7px;width:15px;height:30%;background:#e0344a;clip-path:polygon(0 0,100% 0,100% 100%,50% 91%,0 100%)}
+.rib{position:absolute;right:13%;top:-7px;width:15px;height:30%;background:#e0344a;clip-path:polygon(0 0,100% 0,100% 100%,50% 91%,0 100%)}.bk.l1+.rib{right:auto;left:13%}.bk.l5+.rib{height:11%}
 .sh.a .cp{display:grid;margin-top:13px;padding-right:40px;position:relative;font-size:14px;line-height:1.55;color:var(--dim)}.sh.a .cp b{font-size:16px;color:var(--ink);font-weight:700}.sh.a .cp .more{position:absolute;right:-12px;top:-8px}
 /* 펼친 책 */
 [data-d=a][data-v=read]{--page:var(--bg);overflow:hidden}[data-d=a][data-v=read] body{background:var(--desk)}

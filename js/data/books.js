@@ -32,11 +32,12 @@ export function fixMeta(m) {
 // 밖(백업 파일, 서버, 공유 링크)에서 온 책 정보: 그림 주소도 다시 확인한다
 export function cleanMeta(x) { const m = fixMeta(x); m.cover = safeImg(m.cover); for (const c of m.chars) c.img = safeImg(c.img); return m; }
 
-// ── 표지: 짜임 6가지 × 잉크 8가지. 직접 그린 그림을 넣으면 그 그림이 표지가 된다.
+// ── 표지: 짜임 6가지 × 잉크 9가지. 직접 그린 그림을 넣으면 그 그림이 표지가 된다.
 export const INK = [ // [바탕, 글씨, 어두운 바탕인지]
   ['#2440b8', '#ffffff', 1], ['#f4f4f1', '#c8202f', 0], ['#d9e7dc', '#154a3b', 0], ['#101a3c', '#ffffff', 1],
-  ['#ffffff', '#1b2559', 0], ['#ffcf3f', '#1b2559', 0], ['#f6cdd6', '#7a1232', 0], ['#8c1c2b', '#fff3ea', 1]];
+  ['#ffffff', '#1b2559', 0], ['#ffcf3f', '#1b2559', 0], ['#f6cdd6', '#7a1232', 0], ['#8c1c2b', '#fff3ea', 1], ['#cbb8f5', '#2b1d55', 0]];
 export const LAYOUT = ['사진과 제목', '세로 제목', '본문과 제목', '사진 위 세로 제목', '작은 제목', '큰 제목'];
+// 새 책은 앞의 여덟 색에서 고른다. 수를 바꾸면 이미 꽂힌 책의 색이 달라지므로 그대로 둔다
 export const autoCover = h => ({ l: h % 6, p: (h >>> 3) % 8, ph: (h >>> 6) % 6 + 1 });
 export const photo = m => safeImg(m.cover) || `img/${m.cv?.ph || 1}.jpg`;
 const cast = m => m.chars.filter(c => c.r !== 'nar').sort((a, b) => b.cnt - a.cnt).map(nameOf);
@@ -86,5 +87,5 @@ export const sample = (() => {
     ['main', A, '(농담처럼 들리지 않는다.)'], ['main', K, '건조기가 멈춥니다. 문이 저절로 한 뼘 열립니다.']];
   const h = L.map(([t, n, x]) => `<p style="color:${col[n] || '#ffffff'};"><span> [${t}]</span><span>${esc(n)}</span> :<span>${esc(x).replace(/\n/g, '<br>')}</span></p>`).join('');
   const r = parseLog('<html><title>ccfolia - logs</title><body>' + h, '견본.html');
-  return { ...makeMeta(r), id: 'sample', rule: 'CoC 7판', cv: { l: 2, p: 2, ph: 3 }, sample: { msgs: r.book.msgs } };
+  return { ...makeMeta(r), id: 'sample', rule: 'CoC 7판', cv: { l: 2, p: 8, ph: 3 }, sample: { msgs: r.book.msgs } };
 })();
