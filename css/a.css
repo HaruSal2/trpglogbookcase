@@ -1,5 +1,5 @@
 /* A 회지: 흰 종이에 본명조. 리플레이 책처럼 이름을 줄 앞에 세운다 */
-[data-d=a]{--bg:light-dark(#fff,#1c1926);--ink:light-dark(#201a35,#ebe8f3);--dim:light-dark(#5b5476,#b3acc8);--line:light-dark(#dfd8ef,#3e3852);--soft:light-dark(#f6f2fe,#292538);--desk:light-dark(#e6dcfb,#121018);--bd:'Noto Serif KR',var(--mj)}
+[data-d=a]{--bg:light-dark(#fff,#1d1922);--ink:light-dark(#221c28,#ebe8f0);--dim:light-dark(#5d5665,#b3aebb);--line:light-dark(#dedae4,#3f3a46);--soft:light-dark(#f6f3fb,#2a262f);--desk:light-dark(#e5dfed,#131016);--bd:'Noto Serif KR',var(--mj)}
 [data-d=a] h1,[data-d=a] h2{font-family:var(--mj)}
 [data-d=a][data-v=lib] #lib{padding:clamp(20px,3.4vw,46px) max(20px,(100vw - 1160px)/2) 32px}
 [data-d=a] #lib h1{font-size:clamp(27px,3vw,36px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}

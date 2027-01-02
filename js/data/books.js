@@ -35,7 +35,7 @@ export function cleanMeta(x) { const m = fixMeta(x); m.cover = safeImg(m.cover);
 // ── 표지: 짜임 6가지 × 잉크 9가지. 직접 그린 그림을 넣으면 그 그림이 표지가 된다.
 export const INK = [ // [바탕, 글씨, 어두운 바탕인지]
   ['#2440b8', '#ffffff', 1], ['#f4f4f1', '#c8202f', 0], ['#d9e7dc', '#154a3b', 0], ['#101a3c', '#ffffff', 1],
-  ['#ffffff', '#1b2559', 0], ['#ffcf3f', '#1b2559', 0], ['#f6cdd6', '#7a1232', 0], ['#8c1c2b', '#fff3ea', 1], ['#cbb8f5', '#2b1d55', 0]];
+  ['#ffffff', '#1b2559', 0], ['#ffcf3f', '#1b2559', 0], ['#f6cdd6', '#7a1232', 0], ['#8c1c2b', '#fff3ea', 1], ['#cec2dd', '#2f243b', 0]];
 export const LAYOUT = ['사진과 제목', '세로 제목', '본문과 제목', '사진 위 세로 제목', '작은 제목', '큰 제목'];
 // 새 책은 앞의 여덟 색에서 고른다. 수를 바꾸면 이미 꽂힌 책의 색이 달라지므로 그대로 둔다
 export const autoCover = h => ({ l: h % 6, p: (h >>> 3) % 8, ph: (h >>> 6) % 6 + 1 });

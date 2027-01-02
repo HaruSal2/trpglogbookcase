@@ -1,8 +1,8 @@
 /* 공통: 색 이름표, 창, 옆 판, 표지. 디자인마다 다른 것은 a~c.css 에 있다. */
 :root{color-scheme:light dark;--sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;--mj:'Nanum Myeongjo','Noto Serif KR',serif;
   /* 대표색은 연보라. --acc 는 칠하는 색(글씨는 --on), --pt 는 흰 바탕에서도 읽히는 글씨·선 색 */
-  --acc:#cbb8f5;--on:#2b1d55;--pt:light-dark(#6a4bb8,#cbb8f5);
-  --bg:light-dark(#fff,#18161f);--ink:light-dark(#1f1b2b,#e9e7f0);--dim:light-dark(#625d73,#aba6ba);--line:light-dark(#e4e0ee,#3a3647);--soft:light-dark(#f6f3fc,#282533);--r:0px}
+  --acc:#cec2dd;--on:#2f243b;--pt:light-dark(#6e5987,#cec2dd);
+  --bg:light-dark(#fff,#19161c);--ink:light-dark(#1f1c23,#eae7ed);--dim:light-dark(#635f68,#aca6b4);--line:light-dark(#e4e0ea,#3b3642);--soft:light-dark(#f6f3fa,#29252f);--r:0px}
 :root[data-g=day]{color-scheme:light}:root[data-g=night]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}

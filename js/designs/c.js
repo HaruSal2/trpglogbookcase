@@ -16,7 +16,7 @@ function fit(title, w, h, max) {
   return 4;
 }
 // 상영관에 어울리게 낮춘 잉크 색. 순서는 books.js 의 INK 와 같다 [바탕, 글씨]
-const TONE = [['#27407a', '#f3f1ec'], ['#d8d3c8', '#2a2521'], ['#2f5a4a', '#f3f1ec'], ['#232a45', '#f3f1ec'], ['#566a85', '#ffffff'], ['#cfab5e', '#221a08'], ['#d6a3a8', '#33131a'], ['#6e2430', '#f7ece6'], ['#bca9e6', '#241848']];
+const TONE = [['#27407a', '#f3f1ec'], ['#d8d3c8', '#2a2521'], ['#2f5a4a', '#f3f1ec'], ['#232a45', '#f3f1ec'], ['#566a85', '#ffffff'], ['#cfab5e', '#221a08'], ['#d6a3a8', '#33131a'], ['#6e2430', '#f7ece6'], ['#bbafca', '#271e32']];
 // 제목 화면. 글씨 크기는 보통(16:9)과 넓은 화면(--w) 둘을 적어 두고 css 가 고른다
 function screen(m, tag = 'b') {
   const up = safeImg(m.cover); if (up) return `<span class="tc im"><img src="${esc(up)}" alt="" loading="lazy"></span>`;

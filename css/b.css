@@ -12,8 +12,8 @@
 #read.b .say{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:10px;margin-top:4px}#read.b .f{margin-top:20px}#read.b .av{width:42px;height:42px;border-radius:15px;grid-row:1/span 3}
 #read.b .say>:not(.av){grid-column:2;justify-self:start}#read.b .say .nm{font-size:14px;color:var(--dim);margin-bottom:4px}
 #read.b .say p{background:var(--soft);border-radius:19px;padding:9px 15px;max-width:min(100%,31em)}#read.b .f p{border-top-left-radius:5px}
-#read.b .me{grid-template-columns:minmax(0,1fr);padding-left:42px}#read.b .me .av,#read.b .me .nm{display:none}#read.b .me>*{grid-column:1!important;justify-self:end!important}#read.b .me p{background:light-dark(#d9cbfa,#4b3c7a);color:light-dark(#241848,#fff)}#read.b .me.f p{border-radius:19px 5px 19px 19px}#read.b .me .pa{color:light-dark(#574488,#d8cbf8)}
-#read.b .th p{color:var(--dim)}#read.b .me.th p{background:light-dark(#f3eefe,#2d2644);color:light-dark(#5f45a6,#cbb8f5)}#read.b .th .pa{color:inherit}#read.b .say:not(.me):not(.th) .pa{color:var(--dim)}
+#read.b .me{grid-template-columns:minmax(0,1fr);padding-left:42px}#read.b .me .av,#read.b .me .nm{display:none}#read.b .me>*{grid-column:1!important;justify-self:end!important}#read.b .me p{background:light-dark(#dcd3e8,#4e425d);color:light-dark(#271e32,#fff)}#read.b .me.f p{border-radius:19px 5px 19px 19px}#read.b .me .pa{color:light-dark(#594c69,#d7cfe3)}
+#read.b .th p{color:var(--dim)}#read.b .me.th p{background:light-dark(#f3effa,#2e2936);color:light-dark(#64517a,#cec2dd)}#read.b .th .pa{color:inherit}#read.b .say:not(.me):not(.th) .pa{color:var(--dim)}
 #read.b .nar{margin:5px auto;max-width:31em;text-align:center;color:var(--dim);font-size:.95em;text-wrap:balance}#read.b .nar.f{margin-top:20px}
 #read.b .hd{margin:54px 0 26px;text-align:center}#read.b .hd h2{display:inline-block;font-size:1.05em;font-weight:700;padding:8px 20px;border-radius:99px;background:var(--soft)}#read.b .hd:first-child,#read.b .ck:first-child>:first-child{margin-top:10px}
 #read.b .card{text-align:center;margin:8px 0}#read.b .note{text-align:center;color:var(--dim);font-size:.88em;margin-top:26px}
