@@ -38,7 +38,7 @@ body.drop::after{content:"여기에 놓으면 책장에 꽂혀요";position:fixe
 .l0 .pic{bottom:36%}.l0 b{left:9%;right:6%;top:69%}.l0 small,.l1 small,.l5 small{left:9%;right:9%;bottom:6%}
 .l1 b{right:9%;top:7%}.l1 small{right:45%}
 .l2 p{inset:8% 9% auto;font:400 4.6cqw/1.75 var(--mj);opacity:.68;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden;text-align:justify;word-break:normal;white-space:normal}.l2 b{left:9%;right:9%;bottom:7%}
-.l3 b{left:9%;top:7%;text-shadow:0 0 6cqw var(--k)}
+.l3 b{left:9%;top:7%;text-shadow:0 0 6cqw var(--k)}.l3 .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--k) 8%,color-mix(in srgb,var(--k) 82%,transparent) 26%,transparent 62%)}.l3.o .pic::after{background:linear-gradient(90deg,#0009 8%,#0006 26%,#0000 58%)}.l3.o b{color:#fff;text-shadow:0 0 3cqw #000a,0 0 9cqw #000c}
 .l4 b{left:7%;right:7%;top:39%;text-align:center;font-weight:700}.l4 small{left:7%;right:7%;bottom:6%;text-align:center}
 .l5 b{left:8%;right:4%;top:6%;line-height:1.06;letter-spacing:-.05em}
 .bk.up>img{inset:0}
@@ -82,7 +82,7 @@ dialog form{padding:26px;display:grid;gap:14px}dialog h2,dialog h3{margin:0}dial
 dialog .dz{grid-template-columns:repeat(3,1fr)}.two2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pf{display:grid;gap:4px}.pf small{font-size:14px;color:var(--dim)}dialog .ck2{display:flex;gap:10px;align-items:center;font-size:15px}
 .mv{display:grid;gap:8px;justify-items:start;padding:16px;background:var(--soft);border-radius:var(--r)}.mv p{color:var(--dim);font-size:15px}#acst{color:var(--dim)}#acf .t{margin-right:auto}#acf .t.warn{color:light-dark(#c4242f,#ff9a9a);font-weight:600;white-space:normal}
 .go{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:6px}.go .warn{margin-right:auto}
-.ed{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start}.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}.sw.ph button{border-radius:4px;width:56px;background-size:cover}.sw [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--pt)}
+.ed{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start}.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}.sw.ph{max-height:216px;overflow:auto;padding:4px;margin:-4px -4px 8px;align-content:flex-start}.sw.ph button{border-radius:4px;width:64px;height:48px;background:url(../img/ph.jpg) 0 0/700% 600%}#eor{margin-bottom:8px}#epv{position:sticky;top:20px}.sw [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--pt)}
 #toast{position:fixed;z-index:50;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:13px 20px;background:var(--ink);color:var(--bg);font-weight:600;border-radius:max(var(--r),4px)}
 @media(max-width:620px){
   #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}#chips button{flex:none}
@@ -90,7 +90,7 @@ dialog .dz{grid-template-columns:repeat(3,1fr)}.two2{display:grid;grid-template-
   #lib header nav{width:calc(100% + 9px);margin-left:-9px}#acBtn{margin-right:auto}
   #bar{padding:0 6px}#bar button{padding:0 7px;font-size:15px}#bt{visibility:hidden;padding:0}
   #pn{top:auto;left:0;width:auto;max-height:72dvh;border:0;box-shadow:0 -10px 40px #0005;border-radius:max(var(--r),4px) max(var(--r),4px) 0 0}
-  dialog form{padding:20px}dialog .dz{gap:12px 8px}.ed{grid-template-columns:120px 1fr;gap:16px}#sbox{flex-wrap:wrap}
+  dialog form{padding:20px}dialog .dz{gap:12px 8px}.ed{grid-template-columns:112px 1fr;gap:16px}.ed .sw button{width:32px;height:32px}.ed .sw.ph button{width:56px;height:42px}.ed .seg button{padding-inline:10px}#sbox{flex-wrap:wrap}
 }
 @media(max-width:359px){#lib header nav{gap:0}#lib header nav button{padding:0 7px;font-size:15px}#lib header .in{padding:0 10px}#lib header .p{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

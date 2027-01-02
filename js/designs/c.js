@@ -2,7 +2,7 @@
 // 책 정보에서 그림을 넣은 책은 그 그림이 화면이 되고, 제목은 그림을 가리지 않게 아래에 적는다.
 import { esc, hash, safeImg } from '../core/util.js';
 import { S } from '../data/state.js';
-import { autoCover, castText, pct, posOf } from '../data/books.js';
+import { autoCover, castText, INK, pct, posOf } from '../data/books.js';
 import { date, label, more, newest, reading, shelves } from '../views/shelf-kit.js';
 
 // 너비 w, 높이 h 안에 낱말을 끊지 않고 들어가는 가장 큰 글씨 (화면 너비의 %)
@@ -17,10 +17,12 @@ function fit(title, w, h, max) {
 }
 // 상영관에 어울리게 낮춘 잉크 색. 순서는 books.js 의 INK 와 같다 [바탕, 글씨]
 const TONE = [['#27407a', '#f3f1ec'], ['#d8d3c8', '#2a2521'], ['#2f5a4a', '#f3f1ec'], ['#232a45', '#f3f1ec'], ['#566a85', '#ffffff'], ['#cfab5e', '#221a08'], ['#d6a3a8', '#33131a'], ['#6e2430', '#f7ece6'], ['#bbafca', '#271e32']];
+// 그 뒤로 더한 잉크는 이미 차분해서, 밝은 것만 눈부시지 않게 조금 눌러 쓴다
+const tone = ([k, f, dark]) => [dark ? k : `color-mix(in srgb,${k} 90%,#000)`, f];
 // 제목 화면. 글씨 크기는 보통(16:9)과 넓은 화면(--w) 둘을 적어 두고 css 가 고른다
 function screen(m, tag = 'b') {
   const up = safeImg(m.cover); if (up) return `<span class="tc im"><img src="${esc(up)}" alt="" loading="lazy"></span>`;
-  const cv = m.cv || autoCover(hash(m.title)), [k, f] = TONE[cv.p] || TONE[0], low = [0, 3].includes(cv.l), big = cv.l === 5 ? 10 : cv.l === 4 ? 6.5 : 8.5;
+  const cv = m.cv || autoCover(hash(m.title)), [k, f] = TONE[cv.p] || tone(INK[cv.p] || INK[0]), low = [0, 3].includes(cv.l), big = cv.l === 5 ? 10 : cv.l === 4 ? 6.5 : 8.5;
   return `<span class="tc${low ? ' low' : ''}" style="--k:${k};--f:${f};--n:${fit(m.title, 80, 30, big)}cqw;--w:${fit(m.title, 76, 20, big * .62)}cqw"><${tag}>${esc(m.title)}</${tag}><small>${esc(castText(m, 3))}</small></span>`;
 }
 const firstLines = s => { const a = s.match(/[^.?!…]+[.?!…]+[”"’']?\s*/g) || [s]; let o = ''; for (const x of a) { if (o && (o + x).length > 84) break; o += x; } return o.slice(0, 120).trim(); };

@@ -26,10 +26,10 @@ data/          state.js 지금 상태·보기 설정, storage.js IndexedDB, book
                sync.js 계정과 맞추기, pack.js 공유할 내용 추리기, cloud.js Firebase 창구
 core/          화면을 모르는 바탕: parser.js 로그 읽기, zip.js 압축, crypt.js 잠그기, util.js
 css/           base.css 공통, a·b·c.css 디자인별 (html 의 data-d 값으로 켜짐)
-img/           1~6.jpg 기본 표지 사진(코드로 만든 그림), lib-*·read-* 디자인 미리보기, og.jpg 링크 썸네일
+img/           1~42.jpg 기본 표지 사진(1~6은 코드로 만든 그림, 7~42는 아래 '사진 출처'), ph.jpg 고르는 창에 쓰는 작은 사진 모음(가로 7칸), lib-*·read-* 디자인 미리보기, og.jpg 링크 썸네일
 ```
 
-**책 정보(meta)** `id title series no rule date memo tags[] src at count ex chans[] marks[] cover cv{l 짜임 p 잉크 ph 사진} body chars[{n 원래 이름 a 표시 이름 c 색 r 역할(pc·me·nar) img h 숨김 cnt}] up 고친 때`, 이 기기에만 두는 표시 `dirty 안 올림 bn 서버에 있는 본문 조각 수`
+**책 정보(meta)** `id title series no rule date memo tags[] src at count ex chans[] marks[] cover cv{l 짜임 p 잉크 ph 사진 o 1이면 사진을 원래 색으로} body chars[{n 원래 이름 a 표시 이름 c 색 r 역할(pc·me·nar) img h 숨김 cnt}] up 고친 때`, 이 기기에만 두는 표시 `dirty 안 올림 bn 서버에 있는 본문 조각 수`
 **본문** `{ msgs: [{ t 탭 번호, k 종류, s 인물 번호, x 글, d 주사위[], a 수치 변화 }] }` 종류 `k` 는 `core/parser.js` 맨 위에 적혀 있습니다.
 
 ## 자주 고칠 일
@@ -67,3 +67,44 @@ npm run lint
 ```
 
 main 에 올리면 `.github/workflows/pages.yml` 이 배포합니다. 파일 버전(`?v=`)은 `tools/stamp.mjs` 가 붙이므로 손댈 것이 없습니다.
+
+## 사진 출처
+
+7~42.jpg는 Unsplash가 모든 사진을 CC0(저작권 포기)로 공개하던 때의 사진을 모은 [cslr/cc0pictures](https://github.com/cslr/cc0pictures)에서 골라 잘라 쓴 것이다. 당시 라이선스 전문도 그 저장소에 있다.
+
+- 7.jpg 안개 낀 산: `photo-1465326117523-6450112b60b2`
+- 8.jpg 숲길: `photo-1476231682828-37e571bc172f`
+- 9.jpg 눈 속 오두막: `photo-1447877085163-3cce903855cd`
+- 10.jpg 눈밭의 나무: `photo-1460388052839-a52677720738`
+- 11.jpg 마른 숲: `photo-1442473483905-95eb436675f1`
+- 12.jpg 빛 드는 협곡: `photo-1463412855783-af97e375664b`
+- 13.jpg 밤바다: `photo-1461352195749-fdba50b79c74`
+- 14.jpg 분홍 구름: `photo-1454540723233-f0b9ff08b132`
+- 15.jpg 은하수: `photo-1445905595283-21f8ae8a33d2`
+- 16.jpg 오로라: `photo-1466939721550-ad3ef4b9eeec`
+- 17.jpg 번개: `photo-1477268992290-21580a760653`
+- 18.jpg 모닥불: `photo-1468245856972-a0333f3f8293`
+- 19.jpg 밤의 도시: `photo-1474679294639-dc85e32f2ef0`
+- 20.jpg 불 켜진 창: `photo-1453230806017-56d81464b6c5`
+- 21.jpg 안개 낀 도시: `photo-1470217957101-da7150b9b681`
+- 22.jpg 가로등: `photo-1477118193763-55fdb9b3c592`
+- 23.jpg 낡은 아파트: `photo-1461409971633-aa0e46732112`
+- 24.jpg 해 질 녘 기차역: `photo-1434871619871-1f315a50efba`
+- 25.jpg 지하철 계단: `photo-1477075566660-2cdda96f2a6c`
+- 26.jpg 텅 빈 역: `photo-1453282716202-de94e528067c`
+- 27.jpg 성당 천장: `photo-1471624257787-362e0c864ab2`
+- 28.jpg 샹들리에: `photo-1476886188504-fd741bfc8e8a`
+- 29.jpg 촛불: `photo-1476900164809-ff19b8ae5968`
+- 30.jpg 오래된 도서관: `photo-1470764074407-a4e9f30ed26f`
+- 31.jpg 펼친 책: `photo-1457369804613-52c61a468e7d`
+- 32.jpg 편지: `photo-1473186505569-9c61870c11f9`
+- 33.jpg 지도: `photo-1473163928189-364b2c4e1135`
+- 34.jpg 빈 객석: `photo-1468259275383-c4f1b88d5772`
+- 35.jpg 터널의 불꽃: `photo-1477159742222-2ef42e12494f`
+- 36.jpg 흰 장미: `photo-1465628976988-fe43bda15798`
+- 37.jpg 양귀비: `photo-1477093640418-ce9ca6cb4c9f`
+- 38.jpg 벚꽃: `photo-1462524500090-89443873e2b4`
+- 39.jpg 튤립: `photo-1468852747768-9d51ceb4422d`
+- 40.jpg 해파리: `photo-1440227537815-f4476b789291`
+- 41.jpg 고양이: `photo-1478098711619-5ab0b478d6e6`
+- 42.jpg 여우: `photo-1478250205167-6965d29e47c5`

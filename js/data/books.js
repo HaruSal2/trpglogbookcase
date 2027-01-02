@@ -32,13 +32,25 @@ export function fixMeta(m) {
 // 밖(백업 파일, 서버, 공유 링크)에서 온 책 정보: 그림 주소도 다시 확인한다
 export function cleanMeta(x) { const m = fixMeta(x); m.cover = safeImg(m.cover); for (const c of m.chars) c.img = safeImg(c.img); return m; }
 
-// ── 표지: 짜임 6가지 × 잉크 9가지. 직접 그린 그림을 넣으면 그 그림이 표지가 된다.
-export const INK = [ // [바탕, 글씨, 어두운 바탕인지]
-  ['#2440b8', '#ffffff', 1], ['#f4f4f1', '#c8202f', 0], ['#d9e7dc', '#154a3b', 0], ['#101a3c', '#ffffff', 1],
-  ['#ffffff', '#1b2559', 0], ['#ffcf3f', '#1b2559', 0], ['#f6cdd6', '#7a1232', 0], ['#8c1c2b', '#fff3ea', 1], ['#cec2dd', '#2f243b', 0]];
+// ── 표지: 짜임 6가지 × 잉크 25가지 × 사진 42장. 직접 그린 그림을 넣으면 그 그림이 표지가 된다.
+// 순서가 저장되므로 새 잉크와 사진은 맨 뒤에 더한다
+export const INK = [ // [바탕, 글씨, 어두운 바탕인지, 이름]
+  ['#2440b8', '#ffffff', 1, '파랑'], ['#f4f4f1', '#c8202f', 0, '흰 종이와 빨강'], ['#d9e7dc', '#154a3b', 0, '민트'], ['#101a3c', '#ffffff', 1, '남색'],
+  ['#ffffff', '#1b2559', 0, '흰색'], ['#ffcf3f', '#1b2559', 0, '노랑'], ['#f6cdd6', '#7a1232', 0, '분홍'], ['#8c1c2b', '#fff3ea', 1, '와인'],
+  ['#cec2dd', '#2f243b', 0, '연보라'], ['#1f4d3f', '#f2ecd9', 1, '짙은 초록'], ['#5b6b3a', '#f8f4e3', 1, '올리브'], ['#a9bfa3', '#22382a', 0, '세이지'],
+  ['#0f4c5c', '#f3eee0', 1, '청록'], ['#c3d0da', '#22384a', 0, '물안개'], ['#b9d3e6', '#8c1c2b', 0, '하늘과 와인'], ['#4a3357', '#efe2ee', 1, '가지'],
+  ['#dcb8c6', '#4a2340', 0, '마른 장미'], ['#e8b4a0', '#54231a', 0, '살구'], ['#ad4a26', '#fff4e6', 1, '벽돌'], ['#6d4c3d', '#f5e6d3', 1, '밤색'],
+  ['#e9d8bd', '#5a3317', 0, '크라프트'], ['#f3eee2', '#1f4d3f', 0, '크림과 초록'], ['#23211f', '#efe9dc', 1, '먹'], ['#23211f', '#e0b04a', 1, '먹과 금'],
+  ['#dedcd7', '#2b3f7a', 0, '회색과 잉크']];
+export const PHOTO = [ // img/1.jpg 부터 차례대로. 1~6은 코드로 그린 그림, 나머지는 CC0 사진
+  '빗방울 맺힌 창', '해 뜨는 바다', '커튼', '눈 내리는 밤', '초록 빛망울', '스쳐 가는 불빛', '안개 낀 산', '숲길', '눈 속 오두막',
+  '눈밭의 나무', '마른 숲', '빛 드는 협곡', '밤바다', '분홍 구름', '은하수', '오로라', '번개', '모닥불',
+  '밤의 도시', '불 켜진 창', '안개 낀 도시', '가로등', '낡은 아파트', '해 질 녘 기차역', '지하철 계단', '텅 빈 역', '성당 천장',
+  '샹들리에', '촛불', '오래된 도서관', '펼친 책', '편지', '지도', '빈 객석', '터널의 불꽃', '흰 장미',
+  '양귀비', '벚꽃', '튤립', '해파리', '고양이', '여우'];
 export const LAYOUT = ['사진과 제목', '세로 제목', '본문과 제목', '사진 위 세로 제목', '작은 제목', '큰 제목'];
-// 새 책은 앞의 여덟 색에서 고른다. 수를 바꾸면 이미 꽂힌 책의 색이 달라지므로 그대로 둔다
-export const autoCover = h => ({ l: h % 6, p: (h >>> 3) % 8, ph: (h >>> 6) % 6 + 1 });
+// 새 책의 표지를 제목으로 정한다. 정한 값은 책에 저장되므로 여기를 바꿔도 이미 꽂힌 책은 그대로다
+export const autoCover = h => ({ l: h % 6, p: (h >>> 3) % INK.length, ph: 7 + (h >>> 8) % (PHOTO.length - 6) });
 export const photo = m => safeImg(m.cover) || `img/${m.cv?.ph || 1}.jpg`;
 const cast = m => m.chars.filter(c => c.r !== 'nar').sort((a, b) => b.cnt - a.cnt).map(nameOf);
 export const longestWord = t => Math.max(...t.split(/\s+/).map(w => w.length));
@@ -49,12 +61,12 @@ export function cover(m) {
   const who = esc(castText(m, 3)), up = safeImg(m.cover);
   const wrap = (cls, h) => `<div class="bk ${cls}" style="--k:${k};--f:${f}">${h}</div>`;
   if (up && !(cv.l === 0 || cv.l === 3)) return wrap('up', `<img src="${esc(up)}" alt="">`);
-  const pic = `<img class="${dark ? 'sc' : 'mu'}" src="${esc(photo(m))}" alt="">`;
+  const pic = `<img class="${cv.o ? '' : dark ? 'sc' : 'mu'}" src="${esc(photo(m))}" alt="">`;
   const vs = Math.min(15.5, 118 / Math.max(long, Math.min(len, 9)), len > 18 ? 10 : 99);
   if (cv.l === 0) { const s = Math.min(13.5, 78 / long); return wrap('l0', `<div class="pic">${pic}</div><b style="font-size:${s}cqw">${t}</b>${len * s > 84 ? '' : `<small>${who}</small>`}`); }
   if (cv.l === 1) return wrap('l1', `<b class="v" style="font-size:${vs}cqw">${t}</b><small>${who}</small>`);
   if (cv.l === 2 && m.ex) return wrap('l2', `<p>${esc(m.ex)}</p><b style="font-size:${Math.min(11.5, 80 / long)}cqw">${t}</b>`);
-  if (cv.l === 3) return wrap('l3', `<div class="pic">${pic}</div><b class="v" style="font-size:${vs}cqw">${t}</b>`);
+  if (cv.l === 3) return wrap(cv.o ? 'l3 o' : 'l3', `<div class="pic">${pic}</div><b class="v" style="font-size:${vs}cqw">${t}</b>`);
   if (cv.l === 5) return wrap('l5', `<b style="font-size:${Math.min(24, 84 / long, 104 / words.length)}cqw">${t}</b><small>${who}</small>`);
   return wrap('l4', `<b style="font-size:${Math.min(8.6, 82 / long)}cqw">${t}</b><small>${who}</small>`);
 }
